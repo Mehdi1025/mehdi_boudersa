@@ -4,7 +4,7 @@
 @section('description', 'Contactez '.config('dhs.owner').' pour un devis gratuit. Montage de meubles, bricolage, installation de cuisines à Mulhouse, Colmar et en Alsace.')
 
 @section('content')
-    <section class="py-24 bg-[#fafaf8]">
+    <section class="py-24 bg-[#f4f3f0]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
                 <span class="inline-block px-4 py-2 mb-4 text-sm font-medium text-accent-dark border border-accent-dark/40 rounded-sm">Contact</span>
@@ -66,7 +66,7 @@
                     </div>
                 </div>
 
-                <div class="bg-[#fafaf8] p-10 sm:p-12 rounded-sm border border-black/5 shadow-sm">
+                <div class="bg-[#f4f3f0] p-10 sm:p-12 rounded-sm border border-black/5 shadow-sm">
                     <h2 class="text-xl font-bold text-black mb-8">Envoyez-nous un message</h2>
 
                     @if (session('success'))

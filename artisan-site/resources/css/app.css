@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import './hero.css';
+@import './motion.css';
 
 [x-cloak] {
     display: none !important;
@@ -13,10 +15,22 @@
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-serif: 'Playfair Display', Georgia, ui-serif, serif;
-    /* Couleur d'accentuation premium - or/kaki élégant */
-    --color-accent: #d1bc6f;
-    --color-accent-light: #e2d296;
-    --color-accent-dark: #b5a159;
+    /* Palette prélevée dans la photo du hero (public/images/photo.jpg) */
+    --color-accent: #96643c;        /* pin du plan de travail, assombri pour rester lisible en texte */
+    --color-accent-light: #d9a873;  /* pin en pleine lumière */
+    --color-accent-dark: #744a29;   /* poutre */
+    --color-black: #1a110a;
+    /* Neutres : plâtre du mur → façades → noyer */
+    --color-stone-50: #f4f3f0;  --color-gray-50: #f4f3f0;
+    --color-stone-100: #eae8e4; --color-gray-100: #eae8e4;
+    --color-stone-200: #d9d6d0; --color-gray-200: #d9d6d0;
+    --color-stone-300: #c2bdb4; --color-gray-300: #c2bdb4;
+    --color-stone-400: #958c7f; --color-gray-400: #857b6e;
+    --color-stone-500: #706659; --color-gray-500: #706659;
+    --color-stone-600: #5d5347; --color-gray-600: #5d5347;
+    --color-stone-700: #483a2c; --color-gray-700: #483a2c;
+    --color-stone-800: #342417; --color-gray-800: #342417;
+    --color-stone-900: #21160d; --color-gray-900: #21160d;
     /* Animations */
     --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
     --animate-marquee: marquee 30s linear infinite;
@@ -29,5 +43,12 @@
 
 @keyframes marquee {
     0% { transform: translateX(0); }
-    100% { transform: translateX(calc(-356px * 4 - 24px * 4)); }
+    100% { transform: translateX(calc(-356px * 4)); }
 }
+
+/* L'accent s'éclaircit sur fond sombre et en aplat, pour garder le contraste */
+.bg-accent, .on-dark, .bg-stone-900, .bg-gray-900, .bg-black, .bg-\[\#21160d\] { --color-accent: #d9a873; }
+.on-dark, .bg-stone-900, .bg-gray-900, .bg-black, .bg-\[\#21160d\] { --color-stone-400: #b7b0a6; --color-gray-400: #b7b0a6; --color-stone-500: #a59a8d; --color-gray-500: #a59a8d; }
+/* …mais un panneau blanc posé dans une section sombre garde les neutres d'origine */
+:is(.bg-stone-900, .bg-black, .bg-gray-900) :is(.bg-white, .bg-stone-50) { --color-accent: #96643c; --color-stone-400: #958c7f; --color-stone-500: #706659; --color-gray-500: #706659; }
+.bg-accent { --color-accent-dark: #c6935d; }

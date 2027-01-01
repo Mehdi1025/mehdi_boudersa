@@ -15,7 +15,7 @@
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(105deg, transparent 40%, rgba(209,188,111,0.12) 50%, transparent 60%);
+        background: linear-gradient(105deg, transparent 40%, rgba(161,113,76,0.12) 50%, transparent 60%);
         animation: dh-shimmer 8s ease-in-out infinite;
     }
     @keyframes dh-marquee {
@@ -32,14 +32,14 @@
 
     {{-- HERO — plein écran, direction éditoriale sombre / or --}}
     <section
-        class="relative min-h-[100svh] overflow-hidden bg-[#0a0908] text-[#f4f1ea]"
+        class="relative min-h-[100svh] overflow-hidden bg-[#21160d] text-[#f1ebe1]"
         x-data="{ hero: false }"
         x-intersect.once="hero = true"
     >
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_20%_20%,rgba(209,188,111,0.09),transparent_55%)]"></div>
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_20%_20%,rgba(161,113,76,0.09),transparent_55%)]"></div>
         <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_90%_80%,rgba(80,70,60,0.35),transparent_50%)]"></div>
         <div class="pointer-events-none absolute inset-0 opacity-[0.35] mix-blend-soft-light" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%220.04%22/%3E%3C/svg%3E');"></div>
-        <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,9,8,0)_0%,#0a0908_100%)]"></div>
+        <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,9,8,0)_0%,#21160d_100%)]"></div>
 
         <div class="relative z-10 mx-auto flex min-h-[100svh] max-w-[1600px] flex-col justify-center px-6 pb-24 pt-28 lg:flex-row lg:items-center lg:gap-16 lg:px-12 lg:pb-16 lg:pt-24">
             <div class="max-w-2xl flex-1 lg:max-w-none">
@@ -103,7 +103,7 @@
                             class="h-full w-full object-cover transition-all duration-[1.4s] ease-out"
                             :class="hero ? 'scale-100 grayscale-0' : 'scale-110 grayscale'"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0908] via-transparent to-transparent opacity-70"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#21160d] via-transparent to-transparent opacity-70"></div>
                         <p class="absolute bottom-6 left-6 right-6 font-mono text-[9px] uppercase tracking-[0.4em] text-white/70">Réf. cuisine — sur-mesure</p>
                     </div>
                 </div>
@@ -155,13 +155,13 @@
         }"
     >
         <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.4)_0%,transparent_35%,transparent_100%)]"></div>
-        <div class="pointer-events-none absolute right-0 top-[10%] h-[50vh] w-[45%] max-w-xl bg-[radial-gradient(ellipse_at_top_right,rgba(209,188,111,0.12),transparent_60%)]"></div>
+        <div class="pointer-events-none absolute right-0 top-[10%] h-[50vh] w-[45%] max-w-xl bg-[radial-gradient(ellipse_at_top_right,rgba(161,113,76,0.12),transparent_60%)]"></div>
 
         <div class="relative z-10 mx-auto max-w-7xl px-5 md:px-10">
             <header class="relative mb-16 md:mb-20">
                 <div class="pointer-events-none absolute -left-4 top-0 hidden h-[min(100%,14rem)] w-px bg-gradient-to-b from-accent via-accent/40 to-transparent md:block lg:-left-2"></div>
 
-                <div class="relative overflow-hidden rounded-2xl border border-stone-900/[0.07] bg-gradient-to-br from-white/80 via-[#faf9f6] to-[#f0ede6]/90 p-8 shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_20px_50px_-25px_rgba(0,0,0,0.08)] md:p-10 lg:p-12 lg:rounded-3xl">
+                <div class="relative overflow-hidden rounded-2xl border border-stone-900/[0.07] bg-gradient-to-br from-white/80 via-[#f4f3f0] to-[#eae8e4]/90 p-8 shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_20px_50px_-25px_rgba(0,0,0,0.08)] md:p-10 lg:p-12 lg:rounded-3xl">
                     <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/[0.09] blur-3xl"></div>
                     <div class="pointer-events-none absolute bottom-0 left-1/3 h-px w-2/3 bg-gradient-to-r from-transparent via-stone-900/10 to-transparent"></div>
 
@@ -178,7 +178,7 @@
                             <h2 class="font-serif font-medium tracking-tight text-stone-900">
                                 <span class="block text-[clamp(2rem,4.5vw,2.75rem)] leading-none text-stone-500/95">Travaux</span>
                                 <span class="relative mt-2 block text-[clamp(2.75rem,7vw,4.75rem)] leading-[0.95]">
-                                    <span class="bg-gradient-to-br from-accent via-[#c4ae5c] to-accent bg-clip-text italic text-transparent">récents</span>
+                                    <span class="bg-gradient-to-br from-accent via-[#c68d57] to-accent bg-clip-text italic text-transparent">récents</span>
                                     <span class="absolute -bottom-1 left-0 h-[2px] w-[min(100%,12rem)] rounded-full bg-gradient-to-r from-accent/80 via-accent/30 to-transparent" aria-hidden="true"></span>
                                 </span>
                             </h2>
@@ -202,7 +202,7 @@
                     <article
                         role="button"
                         tabindex="0"
-                        class="group relative cursor-pointer overflow-hidden rounded-[1.75rem] border border-stone-900/[0.07] bg-white shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_20px_50px_-28px_rgba(0,0,0,0.12)] transition-all duration-[650ms] ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-[#ebe8e2] md:rounded-[2rem] hover:border-accent/25 hover:shadow-[0_28px_70px_-24px_rgba(0,0,0,0.18),0_0_0_1px_rgba(209,188,111,0.18)]"
+                        class="group relative cursor-pointer overflow-hidden rounded-[1.75rem] border border-stone-900/[0.07] bg-white shadow-[0_1px_0_0_rgba(255,255,255,0.9)_inset,0_20px_50px_-28px_rgba(0,0,0,0.12)] transition-all duration-[650ms] ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-[#ebe8e2] md:rounded-[2rem] hover:border-accent/25 hover:shadow-[0_28px_70px_-24px_rgba(0,0,0,0.18),0_0_0_1px_rgba(161,113,76,0.18)]"
                         :class="galleryInView ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'"
                         :style="'transition-delay: ' + (index * 85) + 'ms'"
                         @@click="openModal(item)"
@@ -222,11 +222,11 @@
                                     decoding="async"
                                 >
                                 <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-transparent opacity-60"></div>
-                                <div class="pointer-events-none absolute inset-0 opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-100" style="background: radial-gradient(circle at 30% 20%, rgba(209,188,111,0.15), transparent 55%);"></div>
+                                <div class="pointer-events-none absolute inset-0 opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-100" style="background: radial-gradient(circle at 30% 20%, rgba(161,113,76,0.15), transparent 55%);"></div>
                                 <span class="absolute left-5 top-5 inline-flex items-center rounded-md border border-white/20 bg-black/40 px-2.5 py-1 font-mono text-[10px] font-bold tabular-nums text-accent backdrop-blur-md md:left-7 md:top-7" x-text="item.num"></span>
                             </div>
 
-                            <div class="relative flex flex-[0.85] flex-col justify-center bg-gradient-to-br from-white via-[#faf9f7] to-[#f3f0ea] p-8 md:p-10 lg:p-12 xl:p-14">
+                            <div class="relative flex flex-[0.85] flex-col justify-center bg-gradient-to-br from-white via-[#f4f3f0] to-[#eae8e4] p-8 md:p-10 lg:p-12 xl:p-14">
                                 <span class="pointer-events-none absolute right-4 top-4 select-none font-serif text-[clamp(4rem,14vw,7rem)] font-medium leading-none text-stone-200/90 md:right-6 md:top-6" x-text="item.num" aria-hidden="true"></span>
 
                                 <div class="relative z-10 max-w-lg">
@@ -277,7 +277,7 @@
                         x-transition:leave="transition ease-in duration-300"
                         x-transition:leave-start="translate-y-0 scale-100 opacity-100"
                         x-transition:leave-end="translate-y-6 scale-[0.98] opacity-0"
-                        class="pointer-events-auto relative my-auto flex w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-white/10 bg-[#121110] shadow-[0_0_0_1px_rgba(209,188,111,0.15),0_40px_100px_-20px_rgba(0,0,0,0.85)] md:max-h-[min(92vh,900px)] md:flex-row md:rounded-2xl"
+                        class="pointer-events-auto relative my-auto flex w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-white/10 bg-[#21160d] shadow-[0_0_0_1px_rgba(161,113,76,0.15),0_40px_100px_-20px_rgba(0,0,0,0.85)] md:max-h-[min(92vh,900px)] md:flex-row md:rounded-2xl"
                         @@click.stop
                         role="dialog"
                         aria-modal="true"
@@ -290,7 +290,7 @@
 
                         <template x-if="activeItem">
                             <div class="flex w-full flex-col md:max-h-[min(92vh,900px)] md:flex-row md:min-h-0">
-                                <div class="relative h-[38vh] min-h-[260px] w-full shrink-0 overflow-hidden bg-[#0a0908] md:h-auto md:w-3/5 md:min-h-[min(440px,55vh)]">
+                                <div class="relative h-[38vh] min-h-[260px] w-full shrink-0 overflow-hidden bg-[#21160d] md:h-auto md:w-3/5 md:min-h-[min(440px,55vh)]">
                                     <img
                                         :src="activeItem.img"
                                         :alt="activeItem.title"
@@ -302,7 +302,7 @@
                                     <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/70 to-transparent md:h-32"></div>
                                     <span class="absolute bottom-6 left-6 inline-flex items-center rounded-md border border-white/10 bg-black/40 px-2.5 py-1 font-mono text-[10px] font-bold text-accent backdrop-blur-md" x-text="activeItem.num"></span>
                                 </div>
-                                <div class="flex min-h-0 w-full flex-col justify-center overflow-y-auto border-t border-white/[0.07] bg-[#121110] p-8 md:w-2/5 md:border-l md:border-t-0 md:p-10">
+                                <div class="flex min-h-0 w-full flex-col justify-center overflow-y-auto border-t border-white/[0.07] bg-[#21160d] p-8 md:w-2/5 md:border-l md:border-t-0 md:p-10">
                                     <p class="font-mono text-[10px] font-bold uppercase tracking-[0.35em] text-accent" x-text="activeItem.tag"></p>
                                     <h3 id="modal-projet-title" class="mt-4 font-serif text-2xl font-semibold leading-tight text-white lg:text-[1.75rem]" x-text="activeItem.title"></h3>
                                     <p class="mt-6 text-sm leading-relaxed text-stone-400 lg:text-[15px]" x-text="activeItem.desc"></p>
@@ -319,10 +319,10 @@
     </section>
 
     {{-- Transition + CTA --}}
-    <div class="h-[12vh] bg-gradient-to-b from-[#ebe8e2] via-[#1a1815] to-[#0a0908]"></div>
+    <div class="h-[12vh] bg-gradient-to-b from-[#ebe8e2] via-[#1a1815] to-[#21160d]"></div>
 
-    <section class="relative overflow-hidden bg-[#0a0908] py-24 text-center text-[#f4f1ea] lg:py-36" x-data="{ shown: false }" x-intersect.once="shown = true">
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,rgba(209,188,111,0.12),transparent_55%)]"></div>
+    <section class="relative overflow-hidden bg-[#21160d] py-24 text-center text-[#f1ebe1] lg:py-36" x-data="{ shown: false }" x-intersect.once="shown = true">
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_100%,rgba(161,113,76,0.12),transparent_55%)]"></div>
         <div class="pointer-events-none absolute left-1/2 top-0 h-px w-[min(90%,48rem)] -translate-x-1/2 bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
 
         <div class="container relative z-10 mx-auto max-w-4xl px-6 opacity-0 transition-all duration-1000" :class="shown ? 'translate-y-0 opacity-100' : 'translate-y-14 opacity-0'">
@@ -335,7 +335,7 @@
             </p>
 
             <div class="mt-12 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
-                <a href="{{ route('contact') }}" class="inline-flex items-center justify-center bg-accent px-10 py-5 text-sm font-bold uppercase tracking-[0.2em] text-stone-900 shadow-[0_0_60px_-10px_rgba(209,188,111,0.5)] transition-all hover:scale-[1.02] hover:bg-white">
+                <a href="{{ route('contact') }}" class="inline-flex items-center justify-center bg-accent px-10 py-5 text-sm font-bold uppercase tracking-[0.2em] text-stone-900 shadow-[0_0_60px_-10px_rgba(161,113,76,0.5)] transition-all hover:scale-[1.02] hover:bg-white">
                     Discutons du projet
                 </a>
                 <a href="tel:+33749339015" class="inline-flex items-center justify-center gap-3 border border-white/15 px-10 py-5 text-sm font-bold uppercase tracking-[0.15em] text-white transition-all hover:border-white/40 hover:bg-white/5">

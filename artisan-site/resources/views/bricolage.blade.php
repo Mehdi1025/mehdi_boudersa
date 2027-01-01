@@ -5,8 +5,8 @@
 
 @section('content')
 
-    <section class="relative min-h-[70vh] flex flex-col items-start justify-center overflow-hidden bg-[#fafaf8] pt-28 pb-16">
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_80%_0%,rgba(209,188,111,0.08),transparent_60%)]"></div>
+    <section class="relative min-h-[70vh] flex flex-col items-start justify-center overflow-hidden bg-[#f4f3f0] pt-28 pb-16">
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_80%_0%,rgba(161,113,76,0.08),transparent_60%)]"></div>
 
         <div class="container mx-auto px-6 lg:px-12 z-10 relative">
             <div class="max-w-3xl opacity-0 animate-fade-in-up" style="animation-fill-mode: forwards;">
@@ -79,7 +79,7 @@
                         <template x-for="service in services" :key="service.id">
                             <div
                                 @@mouseenter="activeImage = service.img"
-                                class="group cursor-pointer border-b border-stone-200 py-8 transition-colors duration-300 hover:bg-[#fafaf8] px-4 -mx-4 rounded-lg"
+                                class="group cursor-pointer border-b border-stone-200 py-8 transition-colors duration-300 hover:bg-[#f4f3f0] px-4 -mx-4 rounded-lg"
                             >
                                 <div class="flex justify-between items-center mb-3">
                                     <h3 class="text-2xl font-serif font-bold text-stone-900 group-hover:text-accent transition-colors duration-300" x-text="service.title"></h3>
@@ -112,7 +112,7 @@
     </section>
 
     <section class="py-24 bg-stone-900 text-white relative overflow-hidden">
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(209,188,111,0.1),transparent_50%)]"></div>
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(161,113,76,0.1),transparent_50%)]"></div>
 
         <div class="container mx-auto px-6 lg:px-12 max-w-5xl relative z-10">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">

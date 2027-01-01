@@ -89,22 +89,22 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div class="bg-white p-8 shadow-sm hover:shadow-xl transition-all duration-500 border-t-4 border-transparent hover:border-accent opacity-0 translate-y-10" :class="shown ? '!opacity-100 !translate-y-0' : ''" style="transition-delay: 100ms;">
-                    <div class="text-4xl mb-6">👔</div>
+                    <div class="mb-6 text-accent"><svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM12 3v18M10 11v2M14 11v2M6 21v1M18 21v1"/></svg></div>
                     <h3 class="text-xl font-bold mb-3">Dressings & Armoires</h3>
                     <p class="text-gray-500 text-sm leading-relaxed">Montage d'armoires PAX, aménagements sur-mesure, penderies et portes coulissantes.</p>
                 </div>
                 <div class="bg-white p-8 shadow-sm hover:shadow-xl transition-all duration-500 border-t-4 border-transparent hover:border-accent opacity-0 translate-y-10" :class="shown ? '!opacity-100 !translate-y-0' : ''" style="transition-delay: 200ms;">
-                    <div class="text-4xl mb-6">🛋️</div>
+                    <div class="mb-6 text-accent"><svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V7a2 2 0 012-2h10a2 2 0 012 2v4M3 11a2 2 0 014 0v3h10v-3a2 2 0 014 0v6H3zM5 17v2M19 17v2"/></svg></div>
                     <h3 class="text-xl font-bold mb-3">Salon & Séjour</h3>
                     <p class="text-gray-500 text-sm leading-relaxed">Canapés, meubles TV, tables basses, bibliothèques et étagères murales.</p>
                 </div>
                 <div class="bg-white p-8 shadow-sm hover:shadow-xl transition-all duration-500 border-t-4 border-transparent hover:border-accent opacity-0 translate-y-10" :class="shown ? '!opacity-100 !translate-y-0' : ''" style="transition-delay: 300ms;">
-                    <div class="text-4xl mb-6">🛏️</div>
+                    <div class="mb-6 text-accent"><svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-6a2 2 0 012-2h14a2 2 0 012 2v6M3 16h18M5 11V6a1 1 0 011-1h12a1 1 0 011 1v5M8 11V9h8v2"/></svg></div>
                     <h3 class="text-xl font-bold mb-3">Chambre & Literie</h3>
                     <p class="text-gray-500 text-sm leading-relaxed">Cadres de lit, lits superposés, tables de chevet, commodes et coiffeuses.</p>
                 </div>
                 <div class="bg-white p-8 shadow-sm hover:shadow-xl transition-all duration-500 border-t-4 border-transparent hover:border-accent opacity-0 translate-y-10" :class="shown ? '!opacity-100 !translate-y-0' : ''" style="transition-delay: 400ms;">
-                    <div class="text-4xl mb-6">🪟</div>
+                    <div class="mb-6 text-accent"><svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M6 15a6 6 0 0112 0zM10 15a2 2 0 004 0M9 2h6"/></svg></div>
                     <h3 class="text-xl font-bold mb-3">Aménagements divers</h3>
                     <p class="text-gray-500 text-sm leading-relaxed">Meubles de salle de bain, luminaires, lustres et pose de tringles à rideaux.</p>
                 </div>
@@ -117,7 +117,7 @@
             <div class="grid lg:grid-cols-2 gap-16 items-center">
                 <div class="relative opacity-0 transition-all duration-1000 -translate-x-20" :class="shown ? '!opacity-100 !translate-x-0' : ''">
                     <div class="absolute inset-0 bg-accent translate-x-4 translate-y-4"></div>
-                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80" alt="Montage précis Menuiserie" class="relative z-10 w-full aspect-[4/5] object-cover grayscale-[20%]">
+                    <div class="relative z-10 overflow-hidden"><img data-slide src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80" alt="Montage précis Menuiserie" class="w-full aspect-[4/5] object-cover grayscale-[20%]"></div>
                 </div>
 
                 <div class="opacity-0 transition-all duration-1000 translate-x-20" :class="shown ? '!opacity-100 !translate-x-0' : ''">
@@ -126,21 +126,21 @@
                     </h2>
                     <div class="space-y-8">
                         <div class="flex items-start gap-4">
-                            <div class="text-accent mt-1">✔</div>
+                            <div class="text-accent mt-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
                             <div>
                                 <h4 class="font-bold text-lg mb-1">Gain de temps précieux</h4>
                                 <p class="text-gray-400">Ce qui vous prendrait un week-end entier est réalisé en quelques heures grâce à l'outillage professionnel et l'habitude.</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
-                            <div class="text-accent mt-1">✔</div>
+                            <div class="text-accent mt-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
                             <div>
                                 <h4 class="font-bold text-lg mb-1">Solidité assurée</h4>
                                 <p class="text-gray-400">Finis les meubles qui vacillent. Chaque vis est serrée correctement, les équerrages sont vérifiés au niveau.</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
-                            <div class="text-accent mt-1">✔</div>
+                            <div class="text-accent mt-1"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
                             <div>
                                 <h4 class="font-bold text-lg mb-1">Respect de votre intérieur</h4>
                                 <p class="text-gray-400">Je protège vos sols, j'évacue les cartons si nécessaire, et je laisse la pièce impeccable après mon départ.</p>

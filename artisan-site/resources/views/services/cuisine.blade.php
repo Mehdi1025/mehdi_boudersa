@@ -127,7 +127,7 @@
                 </div>
                 <div class="relative">
                     <div class="absolute inset-0 bg-accent translate-x-4 translate-y-4 shadow-sm"></div>
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Détail installation cuisine Haut-Rhin" class="relative z-10 w-full aspect-[4/5] object-cover grayscale-[10%] hover:grayscale-0 transition-all duration-700 shadow-xl">
+                    <div data-doors class="relative z-10 overflow-hidden shadow-xl"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Détail installation cuisine Haut-Rhin" class="w-full aspect-[4/5] object-cover grayscale-[10%] hover:grayscale-0 transition-[filter] duration-700"></div>
                 </div>
             </div>
         </div>
@@ -139,19 +139,19 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="p-8 border border-gray-100 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-xl group">
-                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">📝</div>
+                    <div class="mb-4 text-accent group-hover:scale-110 flex justify-center transition-transform"><svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg></div>
                     <h3 class="font-bold text-xl mb-4 text-black">1. Étude & Devis</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Vous me fournissez les plans de votre cuisine (IKEA, etc.). Je vous établis un devis clair, gratuit et sans surprise.</p>
                 </div>
                 <div class="p-8 border border-gray-100 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-xl group relative">
-                    <div class="hidden md:block absolute -right-6 top-1/2 -translate-y-1/2 text-gray-300">➔</div>
-                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">🛠️</div>
+                    <div class="hidden md:block absolute -left-6 top-1/2 -translate-y-1/2 text-gray-300"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></div>
+                    <div class="mb-4 text-accent group-hover:scale-110 flex justify-center transition-transform"><svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10v5H3zM13 8h3v3h-3M16 9.5h5M6 12l-1 8h4l1-8"/></svg></div>
                     <h3 class="font-bold text-xl mb-4 text-black">2. Installation</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">J'interviens à la date convenue. Je protège les lieux et procède au montage complet selon les normes de sécurité.</p>
                 </div>
                 <div class="p-8 border border-gray-100 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-xl group relative">
-                    <div class="hidden md:block absolute -left-6 top-1/2 -translate-y-1/2 text-gray-300">➔</div>
-                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">✨</div>
+                    <div class="hidden md:block absolute -left-6 top-1/2 -translate-y-1/2 text-gray-300"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></div>
+                    <div class="mb-4 text-accent group-hover:scale-110 flex justify-center transition-transform"><svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7L20 3M16.5 6.5l3 3M14 9l2 2"/></svg></div>
                     <h3 class="font-bold text-xl mb-4 text-black">3. Réception</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Nettoyage du chantier, vérification de toutes les ouvertures, test de l'électroménager et remise des clés.</p>
                 </div>

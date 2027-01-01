@@ -1,0 +1,63 @@
+/* ═══════════════════════════════════════════════════════════════
+   MOTION : gestes de menuisier. Piloté par resources/js/motion.js.
+   Sans JavaScript ou en mouvement réduit, tout est visible d'emblée.
+   ═══════════════════════════════════════════════════════════════ */
+:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-door: cubic-bezier(0.65, 0, 0.2, 1); }
+
+/* 1. Titres : chaque mot monte derrière la ligne */
+.m-word { display: inline-block; overflow: clip; overflow-clip-margin: 0.02em; vertical-align: top; padding: 0.08em 0.06em 0.2em; margin: -0.08em -0.06em -0.2em; }
+.m-word > span { display: inline-block; transition: transform 1s var(--ease-out); transition-delay: calc(var(--i) * 55ms); }
+.m-wait .m-word > span { transform: translateY(118%); }
+
+/* 2. Portes : deux façades de placard s'ouvrent sur la photo */
+[data-doors] { perspective: 1100px; }
+.m-door {
+    position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 5; pointer-events: none;
+    background: #918e84;
+    box-shadow: inset 0 0 0 1px #5f5c54;
+    transition: transform 1.25s var(--ease-door), opacity 0.25s linear 1s;
+    transition-delay: calc(var(--i, 0) * 110ms), calc(var(--i, 0) * 110ms + 1s);
+    backface-visibility: hidden;
+}
+.m-door::before { content: ""; position: absolute; inset: 13% 16%; background: #8a877d; box-shadow: inset 2px 2px 0 #6c695f, inset -1px -1px 0 #a9a69c; }
+.m-door::after { content: ""; position: absolute; top: 50%; width: 11px; height: 11px; margin-top: -5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6b5c4d, #21160d 65%); box-shadow: 0 2px 4px rgb(33 22 13 / 0.45); }
+.m-door--l { left: 0; transform-origin: 0 50%; }
+.m-door--r { right: 0; transform-origin: 100% 50%; }
+.m-door--l::after { right: 6%; }
+.m-door--r::after { left: 6%; }
+.m-door--l { transform: rotateY(-102deg); opacity: 0; }
+.m-door--r { transform: rotateY(102deg); opacity: 0; }
+.m-wait > .m-door { transform: none; opacity: 1; }
+
+/* 3. Photos : glissent dans leur cadre pendant le défilement */
+.m-slide { scale: 1.14; translate: 0 var(--p, 0%); will-change: translate; }
+
+/* 4. Mètre ruban : se déroule entre les trois étapes */
+.m-tape {
+    height: 20px; border-radius: 0 3px 3px 0;
+    background:
+        repeating-linear-gradient(90deg, #21160d 0 1.5px, transparent 1.5px 60px) 0 0 / 100% 12px no-repeat,
+        repeating-linear-gradient(90deg, rgb(33 22 13 / 0.7) 0 1px, transparent 1px 12px) 0 0 / 100% 7px no-repeat,
+        #d9a873;
+    clip-path: inset(0 calc(100% - var(--t, 1) * 100%) 0 0);
+}
+.m-step { transition: transform 0.6s var(--ease-out), background-color 0.5s, color 0.5s; }
+.m-tape-on .m-step:not(.is-on) { background-color: #eae8e4; color: #a0988c; transform: scale(0.86); }
+
+/* 5. Lumière : la lampe du hero revient éclairer l'appel final */
+.m-light { background: radial-gradient(circle 46vmax at var(--x, 50%) var(--y, 40%), rgb(224 160 96 / 0.3), rgb(161 113 76 / 0.1) 45%, transparent 70%); }
+
+/* 6. Étiquettes de villes : posées l'une après l'autre */
+[data-chips] > * { transition: opacity 0.5s, transform 0.7s var(--ease-out); transition-delay: calc(var(--i) * 45ms); }
+[data-chips].m-wait > * { opacity: 0; transform: translateX(-14px); }
+
+/* 7. FAQ : le tiroir s'ouvre à la bonne hauteur */
+.m-drawer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.55s var(--ease-out), visibility 0s 0.55s; }
+.m-drawer.is-open { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.m-drawer > div { overflow: hidden; min-height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    .m-word > span, .m-door, [data-chips] > *, .m-step, .m-drawer { transition: none; }
+    .m-slide { scale: 1; translate: none; }
+    .animate-marquee { animation: none; }
+}

@@ -1,0 +1,132 @@
+/* ═══════════════════════════════════════════════════════════════
+   HERO : une photo plein écran, le nom derrière les suspensions.
+   Trois calques superposés partagent le même repère (.hero-stage) :
+     1. la cuisine   2. le nom   3. les lampes
+   ═══════════════════════════════════════════════════════════════ */
+.hero {
+    --w: max(100vw, 150svh);              /* largeur de la photo (ratio 3:2), toujours couvrante */
+    --h: calc(var(--w) / 1.5);
+    --sx: clamp(100vw - var(--w), 54vw - var(--w) * 0.608, 0px);
+    position: relative;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    background: #21160d;
+    color: #f1ebe1;
+    isolation: isolate;
+}
+.hero-stage {
+    position: absolute;
+    width: var(--w);
+    height: var(--h);
+    /* centré sur la lampe du milieu (60,8 % de la photo) dès que les côtés sont rognés */
+    left: var(--sx);
+    top: calc((100svh - var(--h)) * 0.2);
+}
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+
+/* — le nom — */
+.hero-name {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    pointer-events: none;
+}
+.hero-name > span {
+    position: absolute;
+    left: calc(-1 * var(--sx));
+    width: 100vw;
+    text-align: center;
+    bottom: calc(100% * (1 - var(--base)));      /* --base : ligne d'appui des lettres, en part de la photo */
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    will-change: transform;
+}
+.hero-name { --base: 0.378; }
+.hero-name > span { font-size: min(14.3vw, 27svh); }
+.hero-name br { display: none; }
+
+/* — les lampes, devant le nom — */
+.hero-lamp { position: absolute; z-index: 2; top: 12.633%; pointer-events: none; }
+.hero-lamp img { display: block; width: 100%; height: auto; max-width: none; }
+.hero-lamp--a { left: 25.709%; width: 10.491%; }
+.hero-lamp--b { left: 55.556%; width: 10.934%; transform-origin: 48.65% 9.31%; will-change: transform; }
+.hero-lamp--c { left: 83.481%; width: 12.411%; }
+
+/* halo : suit la lampe puisqu'il est dedans */
+.hero-lamp::after {
+    content: "";
+    position: absolute;
+    left: -115%;
+    right: -115%;
+    top: 62%;
+    aspect-ratio: 1.5;
+    background: radial-gradient(ellipse 50% 50% at 50% 34%, rgb(255 196 128 / 0.34), rgb(255 170 96 / 0.12) 45%, transparent 72%);
+    mix-blend-mode: screen;
+}
+
+/* allumage, une seule fois au chargement */
+@keyframes heroOn { from { filter: brightness(0.45) saturate(0.7); } to { filter: none; } }
+@keyframes heroHalo { from { opacity: 0; } to { opacity: 1; } }
+.hero-lamp img { animation: heroOn 1.6s cubic-bezier(0.3, 0, 0.2, 1) 0.35s backwards; }
+.hero-lamp::after { animation: heroHalo 1.8s ease-out 0.35s backwards; }
+
+/* — la phrase et les deux actions — */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 46%;
+    z-index: 3;
+    background: linear-gradient(to top, rgb(33 22 13 / 0.88), rgb(33 22 13 / 0.5) 45%, transparent);
+    pointer-events: none;
+}
+.hero-foot {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 4;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: 0 clamp(1.5rem, 4vw, 4rem) clamp(1.75rem, 5svh, 3.5rem);
+}
+.hero-pitch {
+    max-width: 21em;
+    font-size: clamp(1.25rem, 1.75vw, 1.9rem);
+    line-height: 1.32;
+    text-wrap: balance;
+}
+.hero-actions { display: flex; align-items: center; gap: 1.75rem; flex-shrink: 0; font-size: 1rem; }
+.hero-cta {
+    background: #f1ebe1;
+    color: #21160d;
+    font-weight: 600;
+    padding: 1.05rem 1.9rem;
+    border-radius: 2px;
+    transition: background-color 0.35s;
+}
+.hero-cta:hover { background: #e0ae7c; }
+.hero a:focus-visible { outline: 2px solid #e0ae7c; outline-offset: 4px; }
+
+/* — portrait : le nom sur deux lignes, sous la rosace, au-dessus de la coupole — */
+@media (max-aspect-ratio: 1/1) {
+    .hero-name { --base: 0.362; }
+    .hero-name > span { font-size: min(23.5vw, 10.8svh); line-height: 0.82; }
+    .hero-name br { display: inline; }
+}
+@media (max-width: 767px) {
+    .hero-foot { padding-bottom: 6.75rem; }        /* au-dessus de la barre Appeler / Devis */
+    .hero-actions { display: none; }               /* cette barre porte déjà les deux actions */
+}
+@media (min-width: 640px) and (max-width: 767px) {
+    .hero-foot { flex-direction: column; align-items: flex-start; padding-bottom: 2.5rem; }
+    .hero-actions { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-lamp img, .hero-lamp::after { animation: none; }
+}

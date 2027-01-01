@@ -76,19 +76,21 @@
             isHome: {{ $isHome ? 'true' : 'false' }},
             scrolled: false,
             mobileOpen: false,
+            path: window.location.pathname,
             get solid() { return !this.isHome || this.scrolled || this.mobileOpen; }
         }"
         x-init="scrolled = window.scrollY > 48"
         @scroll.window="scrolled = window.scrollY > 48"
-        @swup-navigation.window="isHome = $event.detail.isHome; mobileOpen = false; scrolled = window.scrollY > 48"
+        @swup-navigation.window="isHome = $event.detail.isHome; path = window.location.pathname; mobileOpen = false; scrolled = window.scrollY > 48"
         :class="solid
             ? 'bg-white/95 backdrop-blur-md border-black/5 shadow-sm'
             : 'bg-transparent border-transparent shadow-none'"
     >
         <nav class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-10">
-            <div class="grid h-16 grid-cols-[0.85fr_auto_1.15fr] items-center">
+            <div class="grid h-16 grid-cols-[1fr_auto] lg:grid-cols-[0.85fr_auto_1.15fr] items-center">
                 {{-- Logo court — éditorial, calé à gauche --}}
-                <a href="{{ route('home') }}" class="group -ml-1 justify-self-start font-serif text-xl font-bold tracking-tight text-stone-900 transition-colors duration-300 hover:text-accent-dark lg:-ml-2">
+                <a href="{{ route('home') }}" class="group -ml-1 justify-self-start font-serif text-xl font-bold tracking-tight transition-colors duration-300 lg:-ml-2"
+                   :class="solid ? 'text-stone-900 hover:text-accent-dark' : 'text-[#f1ebe1]'">
                     DHS<span class="text-accent transition-colors group-hover:text-accent-dark">.</span>
                 </a>
 
@@ -102,7 +104,10 @@
                         ['route' => 'realisations', 'label' => 'Réalisations'],
                     ] as $link)
                     <a href="{{ route($link['route']) }}"
-                       class="text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-300 {{ request()->routeIs($link['route']) ? 'text-accent-dark' : 'text-stone-600 hover:text-stone-900' }}">
+                       class="text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-300"
+                       :class="path === '{{ parse_url(route($link['route']), PHP_URL_PATH) ?: '/' }}'
+                           ? (solid ? 'text-accent-dark' : 'text-[#f1ebe1]')
+                           : (solid ? 'text-stone-600 hover:text-stone-900' : 'text-[#f1ebe1]/75 hover:text-[#f1ebe1]')">
                         {{ $link['label'] }}
                     </a>
                     @endforeach
@@ -114,7 +119,7 @@
                        class="group hidden md:inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] backdrop-blur-sm transition-all duration-300"
                        :class="solid
                            ? 'border-stone-200 bg-white/60 text-stone-900 shadow-sm hover:border-accent hover:bg-accent'
-                           : 'border-stone-300/50 bg-white/25 text-stone-800 hover:border-stone-400 hover:bg-white/50'">
+                           : 'border-[#f1ebe1]/40 text-[#f1ebe1] hover:border-[#f1ebe1]'">
                         <svg class="h-3.5 w-3.5 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                         {{ config('dhs.phone_display') }}
                     </a>
@@ -122,14 +127,15 @@
                        class="hidden sm:inline-flex items-center px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] rounded-sm transition-all duration-300"
                        :class="solid
                            ? 'bg-accent text-stone-900 hover:bg-accent-dark shadow-sm'
-                           : 'bg-stone-900 text-white hover:bg-stone-800'">
+                           : 'bg-[#f1ebe1] text-stone-900 hover:bg-white'">
                         Contact
                     </a>
 
                     {{-- Mobile menu button --}}
                     <button type="button"
                             @click="mobileOpen = !mobileOpen"
-                            class="lg:hidden p-2 text-stone-900 hover:text-accent-dark transition-colors"
+                            class="lg:hidden p-2 transition-colors"
+                            :class="solid ? 'text-stone-900 hover:text-accent-dark' : 'text-[#f1ebe1]'"
                             :aria-expanded="mobileOpen"
                             aria-label="Menu">
                         <svg x-show="!mobileOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -175,7 +181,7 @@
         <div class="absolute top-0 left-1/2 h-[2px] w-1/3 -translate-x-1/2 rounded-full bg-accent blur-[3px]"></div>
         <div class="absolute top-0 left-1/2 h-px w-1/4 -translate-x-1/2 rounded-full bg-accent"></div>
 
-        <div class="absolute inset-0 bg-[radial-gradient(35%_128px_at_50%_0%,rgba(209,188,111,0.08),transparent)] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(35%_128px_at_50%_0%,rgba(161,113,76,0.08),transparent)] pointer-events-none"></div>
 
         <div class="grid w-full gap-12 xl:grid-cols-4 relative z-10">
 
@@ -252,7 +258,7 @@
                 main.classList.toggle('pt-0', isHome);
                 main.classList.toggle('pt-16', !isHome);
             }
-            document.dispatchEvent(new CustomEvent('swup-navigation', { detail: { isHome } }));
+            document.dispatchEvent(new CustomEvent('swup-navigation', { detail: { isHome }, bubbles: true }));
         }
 
         document.addEventListener('DOMContentLoaded', () => {
